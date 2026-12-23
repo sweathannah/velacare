@@ -1,5 +1,6 @@
-# Heavy: install only on the machine doing training (or use a ModelArts PyTorch image).
-torch>=2.3
-torchvision>=0.18
-onnx>=1.16
+# Strip reader (runs on the kit / laptop, no GPU)
+numpy>=1.26
+opencv-python-headless>=4.8   # ArUco marker detection, perspective warp
+onnxruntime>=1.17             # runs the trained CNN (on the kit: MindSpore Lite / Ascend instead)
 pillow>=10.1
+pytest>=8

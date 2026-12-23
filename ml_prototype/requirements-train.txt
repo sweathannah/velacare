@@ -1,0 +1,4 @@
+# Training only (laptop CPU is enough, or a ModelArts PyTorch image)
+-r requirements.txt
+torch>=2.3
+onnx>=1.16
