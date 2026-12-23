@@ -1,0 +1,5 @@
+# Heavy: install only on the machine doing training (or use a ModelArts PyTorch image).
+torch>=2.3
+torchvision>=0.18
+onnx>=1.16
+pillow>=10.1

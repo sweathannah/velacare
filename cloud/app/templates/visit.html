@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Referral {{ v.visit_id[:8] }}{% endblock %}
+{% block content %}
+{% set s, d = v.bp %}
+<section class="banner {{ v.triage_level|lower }}">
+  <div>
+    <div class="level">{{ v.triage_level }}</div>
+    <div class="header-line">BP: {{ s }}/{{ d }} | Protein: {{ v.urine_protein }} | {{ v.triage_level }}</div>
+  </div>
+  <div class="action">{{ action }}</div>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h2>Why this level</h2>
+    <ul class="reasons">
+      {% for r in v.triage_reasons %}<li class="{{ r.level|lower }}"><b>{{ r.code }}</b> {{ r.text }}</li>{% endfor %}
+    </ul>
+    {% if v.trend_note %}<p class="note">{{ v.trend_note }}</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Vitals</h2>
+    <table class="kv">
+      <tr><th>BP reading 1</th><td>{{ v.bp_systolic_1 }}/{{ v.bp_diastolic_1 }} mmHg</td></tr>
+      <tr><th>BP reading 2</th><td>{{ v.bp_systolic_2 }}/{{ v.bp_diastolic_2 }} mmHg</td></tr>
+      <tr><th>Pulse</th><td>{{ v.pulse_bpm }} bpm</td></tr>
+      <tr><th>SpO2</th><td>{{ v.spo2_pct }}%</td></tr>
+      <tr><th>Urine protein</th><td>{{ v.urine_protein }}</td></tr>
+      <tr><th>Gestational age</th><td>{{ v.gestational_age_weeks }} weeks</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Warning symptoms</h2>
+    <ul class="flags">
+      {% for key, label in symptoms.items() %}
+      <li class="{{ 'yes' if v[key] else 'no' }}">{{ '●' if v[key] else '○' }} {{ label }}: <b>{{ 'Yes' if v[key] else 'No' }}</b></li>
+      {% endfor %}
+    </ul>
+    <h2>History</h2>
+    <ul class="flags">
+      {% for key, label in history_labels.items() %}
+      <li class="{{ 'yes' if v[key] else 'no' }}">{{ '●' if v[key] else '○' }} {{ label }}: <b>{{ 'Yes' if v[key] else 'No' }}</b></li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Visit</h2>
+    <table class="kv">
+      <tr><th>Facility</th><td>{{ v.facility }}</td></tr>
+      <tr><th>Screened at</th><td>{{ v.visit_timestamp|replace('T', ' ') }}</td></tr>
+      <tr><th>Patient ID (anonymous)</th><td>{{ v.anonymous_patient_id }}</td></tr>
+      <tr><th>Visit ID</th><td class="mono">{{ v.visit_id }}</td></tr>
+      <tr><th>Cloud sync</th><td>{{ 'Synced from kit ' ~ v.kit_id if v.synced_at else 'Received by QR scan only (kit has not synced yet)' }}</td></tr>
+    </table>
+  </div>
+
+  <div class="card wide">
+    <h2>Referral note <span class="tag">coming soon</span></h2>
+    <p class="muted">A plain-language referral summary will be written here by an LLM on ModelArts Studio (MaaS).
+      The LLM only writes the note. It never sets or changes the triage level.</p>
+  </div>
+
+  <div class="card wide">
+    <h2>Previous visits for {{ v.anonymous_patient_id }}</h2>
+    {% if history %}
+    <table class="list">
+      <tr><th>Date</th><th>GA</th><th>BP</th><th>Protein</th><th>Level</th></tr>
+      {% for h in history %}{% set hs, hd = h.bp %}
+      <tr onclick="location='/visits/{{ h.visit_id }}'"><td>{{ h.visit_timestamp|replace('T',' ') }}</td><td>{{ h.gestational_age_weeks }}w</td>
+        <td>{{ hs }}/{{ hd }}</td><td>{{ h.urine_protein }}</td><td><span class="pill {{ h.triage_level|lower }}">{{ h.triage_level }}</span></td></tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="muted">No previous visits on the platform.</p>{% endif %}
+  </div>
+</section>
+<p class="row"><a class="btn primary" href="/scan">Scan another slip</a></p>
+{% endblock %}

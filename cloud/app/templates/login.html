@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="card auth">
+  <h1>Doctor log in</h1>
+  <p class="muted">Scan MamaShield referral slips from primary health centres.</p>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <form method="post" action="/login">
+    <label>Email <input name="email" type="email" required autocomplete="username" value="{{ form.email if form }}"></label>
+    <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="btn primary">Log in</button>
+  </form>
+  <p class="muted">New here? <a href="/signup">Create a doctor account</a></p>
+</section>
+{% endblock %}

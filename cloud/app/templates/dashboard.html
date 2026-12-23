@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Referrals{% endblock %}
+{% block content %}
+<h1>Referrals</h1>
+<div class="tiles">
+  <a href="/dashboard?level=RED" class="tile red {{ 'on' if level=='RED' }}"><b>{{ counts.get('RED', 0) }}</b>RED</a>
+  <a href="/dashboard?level=AMBER" class="tile amber {{ 'on' if level=='AMBER' }}"><b>{{ counts.get('AMBER', 0) }}</b>AMBER</a>
+  <a href="/dashboard?level=GREEN" class="tile green {{ 'on' if level=='GREEN' }}"><b>{{ counts.get('GREEN', 0) }}</b>GREEN</a>
+  <a href="/dashboard" class="tile all {{ 'on' if not level }}"><b>{{ counts.values()|sum }}</b>All</a>
+</div>
+<div class="card">
+  {% if visits %}
+  <table class="list">
+    <tr><th>Level</th><th>Screened</th><th>Facility</th><th>Patient</th><th>BP</th><th>Protein</th><th>Source</th></tr>
+    {% for v in visits %}{% set s, d = v.bp %}
+    <tr onclick="location='/visits/{{ v.visit_id }}'">
+      <td><span class="pill {{ v.triage_level|lower }}">{{ v.triage_level }}</span></td>
+      <td>{{ v.visit_timestamp|replace('T',' ') }}</td><td>{{ v.facility }}</td><td>{{ v.anonymous_patient_id }}</td>
+      <td>{{ s }}/{{ d }}</td><td>{{ v.urine_protein }}</td><td>{{ 'Kit sync' if v.synced_at else 'QR scan' }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No referrals yet. Scan a slip or sync a kit.</p>{% endif %}
+</div>
+{% endblock %}

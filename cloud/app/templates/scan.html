@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Scan referral{% endblock %}
+{% block content %}
+<section class="scan-layout">
+  <div class="card">
+    <h1>Scan referral slip</h1>
+    <p class="muted">Point the camera at the QR on the patient's MamaShield slip, or upload a photo of it.</p>
+
+    <div class="scanner" id="scanner">
+      <div id="reader"></div>
+      <div class="frame"><span></span><span></span><span></span><span></span><i class="laser"></i></div>
+      <div class="idle" id="idle">Camera off</div>
+    </div>
+
+    <div class="row">
+      <button class="btn primary" id="startBtn">Start camera</button>
+      <button class="btn" id="stopBtn" hidden>Stop</button>
+      <label class="btn">Upload QR image <input type="file" id="fileInput" accept="image/*" hidden></label>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </div>
+
+  <div class="card" id="plainCard" hidden>
+    <h2>QR contents</h2>
+    <p class="muted">This is not a MamaShield referral, so it is shown as plain text.</p>
+    <pre id="plainText"></pre>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="/static/scan.js"></script>
+{% endblock %}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.db
+kit/output/*.png
+ml_prototype/data/
+ml_prototype/runs/
+.codeartsdoer/
+.security/
+.vscode/
+.idea/
