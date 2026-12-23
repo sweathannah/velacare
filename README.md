@@ -1,4 +1,4 @@
-# MamaShield
+# Vela Care
 
 Offline pre-eclampsia screening kit for rural primary health centres in Nigeria, with a Huawei Cloud referral platform.
 

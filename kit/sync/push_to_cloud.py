@@ -1,10 +1,10 @@
-"""Push queued visits to the MamaShield cloud when signal returns.
+"""Push queued visits to the Vela Care cloud when signal returns.
 
 Usage (from the kit/ folder):
     python sync/push_to_cloud.py            # one attempt
     python sync/push_to_cloud.py --watch    # keep retrying with backoff (leave running on the kit)
 
-Env: MAMASHIELD_CLOUD_URL (default http://127.0.0.1:8000), MAMASHIELD_KIT_KEY, MAMASHIELD_KIT_ID
+Env: VELA_CLOUD_URL (default http://127.0.0.1:8000), VELA_KIT_KEY, VELA_KIT_ID
 """
 from __future__ import annotations
 
@@ -22,9 +22,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from rules import storage  # noqa: E402
 
-CLOUD_URL = os.environ.get("MAMASHIELD_CLOUD_URL", "http://127.0.0.1:8000").rstrip("/")
-KIT_KEY = os.environ.get("MAMASHIELD_KIT_KEY", "dev-kit-key")
-KIT_ID = os.environ.get("MAMASHIELD_KIT_ID", "kit-dev-001")
+CLOUD_URL = os.environ.get("VELA_CLOUD_URL", "http://127.0.0.1:8000").rstrip("/")
+KIT_KEY = os.environ.get("VELA_KIT_KEY", "dev-kit-key")
+KIT_ID = os.environ.get("VELA_KIT_ID", "kit-dev-001")
 BATCH = 50
 
 

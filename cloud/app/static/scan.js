@@ -43,7 +43,7 @@
       }
       plainText.textContent = data.text;      // ordinary QR: behave like a normal QR viewer
       plainCard.hidden = false;
-      setStatus("Scanned a non-MamaShield QR.", "");
+      setStatus("Scanned a non-Vela Care QR.", "");
     } catch (e) {
       setStatus(e.message, "err");
     } finally {

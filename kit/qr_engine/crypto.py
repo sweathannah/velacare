@@ -1,6 +1,6 @@
 """Referral QR codec: compact encoding + AES-256-GCM. Contract: docs/qr_format.md.
 
-QR text = "MS1." + base64url( nonce[12] || AES-GCM(key, json(compact_list), aad=b"MS1") )
+QR text = "VC1." + base64url( nonce[12] || AES-GCM(key, json(compact_list), aad=b"VC1") )
 
 The compact list keeps the QR small (about version 10), so it prints cleanly on a cheap
 thermal printer and scans with any phone. AES-GCM is authenticated: an edited QR fails to decrypt.
@@ -15,9 +15,9 @@ import os
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-PREFIX = "MS1."
-AAD = b"MS1"
-# DEV ONLY: shared key so the demo works with no setup. In production set MAMASHIELD_QR_KEY
+PREFIX = "VC1."
+AAD = b"VC1"
+# DEV ONLY: shared key so the demo works with no setup. In production set VELA_QR_KEY
 # (generate with: python qr_engine/make_qr.py --gen-key) to the same value on kit and cloud.
 DEV_KEY = "DP4urPQLcGjVcdpqq2Qqy2ux0HUQ1t9nEb1QycfiBEA="
 
@@ -33,9 +33,9 @@ class InvalidQR(ValueError):
 
 
 def _key() -> bytes:
-    key = base64.urlsafe_b64decode(os.environ.get("MAMASHIELD_QR_KEY") or DEV_KEY)
+    key = base64.urlsafe_b64decode(os.environ.get("VELA_QR_KEY") or DEV_KEY)
     if len(key) != 32:
-        raise ValueError("MAMASHIELD_QR_KEY must be 32 bytes, base64url-encoded")
+        raise ValueError("VELA_QR_KEY must be 32 bytes, base64url-encoded")
     return key
 
 
@@ -103,7 +103,7 @@ def encrypt_record(rec: dict) -> str:
 def decrypt_record(qr_text: str) -> dict:
     qr_text = qr_text.strip()
     if not qr_text.startswith(PREFIX):
-        raise InvalidQR("Not a MamaShield referral QR")
+        raise InvalidQR("Not a Vela Care referral QR")
     try:
         b64 = qr_text[len(PREFIX):]
         blob = base64.urlsafe_b64decode(b64 + "=" * (-len(b64) % 4))

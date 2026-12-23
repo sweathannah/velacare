@@ -1,18 +1,25 @@
-{% extends "base.html" %}
-{% block title %}Sign up{% endblock %}
+{% extends "auth_base.html" %}
+{% block title %}Create account{% endblock %}
 {% block content %}
-<section class="card auth">
-  <h1>Create doctor account</h1>
-  <p class="muted">For referral hospital clinicians receiving MamaShield patients.</p>
-  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
-  <form method="post" action="/signup">
-    <label>Full name <input name="full_name" required value="{{ form.full_name if form }}"></label>
-    <label>Hospital <input name="hospital" required placeholder="e.g. General Hospital Kafanchan" value="{{ form.hospital if form }}"></label>
-    <label>Email <input name="email" type="email" required autocomplete="username" value="{{ form.email if form }}"></label>
-    <label>Password <input name="password" type="password" minlength="8" required autocomplete="new-password">
-      <small class="muted">At least 8 characters</small></label>
-    <button class="btn primary">Sign up</button>
-  </form>
-  <p class="muted">Already registered? <a href="/login">Log in</a></p>
-</section>
+<div class="auth-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M12 8v6M9 11h6"/><path d="M8 18h8"/></svg>
+</div>
+<h1>Create your account</h1>
+<p class="lede">For referral hospital doctors receiving mothers screened at primary health centres.</p>
+{% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="/signup" class="form">
+  <div class="field-row">
+    <label class="field"><span>Full name</span>
+      <input name="full_name" required autocomplete="name" placeholder="Dr Amina Bello" value="{{ form.full_name if form }}"></label>
+    <label class="field"><span>Hospital</span>
+      <input name="hospital" required placeholder="General Hospital Kafanchan" value="{{ form.hospital if form }}"></label>
+  </div>
+  <label class="field"><span>Email</span>
+    <input name="email" type="email" required autocomplete="username" placeholder="you@hospital.ng" value="{{ form.email if form }}"></label>
+  <label class="field"><span>Password</span>
+    <span class="pw"><input name="password" type="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters">
+      <button type="button" class="pw-toggle" aria-label="Show password">Show</button></span></label>
+  <button class="btn btn-primary btn-block">Create account</button>
+</form>
+<p class="switch">Already have an account? <a href="/login">Sign in</a></p>
 {% endblock %}

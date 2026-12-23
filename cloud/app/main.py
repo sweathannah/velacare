@@ -1,4 +1,4 @@
-"""MamaShield cloud platform: doctor signup/login, QR scan, referral records, kit sync API.
+"""Vela Care cloud platform: doctor signup/login, QR scan, referral records, kit sync API.
 
 Run locally (from the cloud/ folder):  uvicorn app.main:app --reload
 """
@@ -25,7 +25,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="MamaShield Cloud", lifespan=lifespan)
+app = FastAPI(title="Vela Care Cloud", lifespan=lifespan)
 app.add_middleware(SessionMiddleware, secret_key=SESSION_SECRET, https_only=COOKIE_SECURE,
                    same_site="lax", max_age=12 * 3600)
 app.mount("/static", StaticFiles(directory=str(Path(__file__).parent / "static")), name="static")

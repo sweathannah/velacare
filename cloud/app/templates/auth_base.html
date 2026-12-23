@@ -1,0 +1,25 @@
+{% from "_brand.html" import logo %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% include "_head.html" %}
+  <title>{% block title %}{% endblock %} · Vela Care</title>
+</head>
+<body class="auth-body">
+  <div class="auth-shell">
+    <aside class="auth-art">
+      <a href="/" class="auth-brand">{{ logo(40) }}</a>
+      <p class="auth-tagline">Safer pregnancies, from the health centre to the hospital.</p>
+      {% include "_illustration.html" %}
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-panel stagger">
+        {% block content %}{% endblock %}
+      </div>
+      <footer class="auth-foot">© 2026 Vela Care</footer>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

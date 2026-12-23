@@ -1,15 +1,19 @@
-{% extends "base.html" %}
-{% block title %}Log in{% endblock %}
+{% extends "auth_base.html" %}
+{% block title %}Sign in{% endblock %}
 {% block content %}
-<section class="card auth">
-  <h1>Doctor log in</h1>
-  <p class="muted">Scan MamaShield referral slips from primary health centres.</p>
-  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
-  <form method="post" action="/login">
-    <label>Email <input name="email" type="email" required autocomplete="username" value="{{ form.email if form }}"></label>
-    <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
-    <button class="btn primary">Log in</button>
-  </form>
-  <p class="muted">New here? <a href="/signup">Create a doctor account</a></p>
-</section>
+<div class="auth-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg>
+</div>
+<h1>Welcome back</h1>
+<p class="lede">Sign in to scan referral slips and see each mother's screening record.</p>
+{% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="/login" class="form">
+  <label class="field"><span>Email</span>
+    <input name="email" type="email" required autocomplete="username" placeholder="you@hospital.ng" value="{{ form.email if form }}"></label>
+  <label class="field"><span>Password</span>
+    <span class="pw"><input name="password" type="password" required autocomplete="current-password" placeholder="Your password">
+      <button type="button" class="pw-toggle" aria-label="Show password">Show</button></span></label>
+  <button class="btn btn-primary btn-block">Sign in</button>
+</form>
+<p class="switch">New to Vela Care? <a href="/signup">Create a doctor account</a></p>
 {% endblock %}

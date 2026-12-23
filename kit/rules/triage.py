@@ -1,4 +1,4 @@
-"""MamaShield offline triage: vitals + symptoms -> GREEN / AMBER / RED with exact reasons.
+"""Vela Care offline triage: vitals + symptoms -> GREEN / AMBER / RED with exact reasons.
 
 Runs fully offline on the PHC laptop (later: on the kit itself).
 Rules follow docs/specs/spec.md section 5.1. All thresholds are PROPOSED DEFAULTS
@@ -245,7 +245,7 @@ def ask_protein() -> str:
 
 
 def enter_visit() -> Visit:
-    print("\n=== MamaShield: new screening visit (no names, use the anonymous ID) ===")
+    print("\n=== Vela Care: new screening visit (no names, use the anonymous ID) ===")
     pid = ask_text("Anonymous patient ID (e.g. P-0001)")
     facility = ask_text("Facility", default=storage.get_setting("facility"))
     storage.set_setting("facility", facility)
@@ -308,7 +308,7 @@ def print_history(pid: str) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="MamaShield offline triage")
+    ap = argparse.ArgumentParser(description="Vela Care offline triage")
     ap.add_argument("--demo", choices=DEMO_VISITS, help="run a pre-filled demo visit")
     ap.add_argument("--history", metavar="PATIENT_ID", help="show visit history for a patient")
     ap.add_argument("--no-slip", action="store_true", help="do not generate the referral QR slip")

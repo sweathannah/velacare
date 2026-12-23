@@ -1,28 +1,45 @@
 {% extends "base.html" %}
 {% block title %}Scan referral{% endblock %}
 {% block content %}
-<section class="scan-layout">
-  <div class="card">
-    <h1>Scan referral slip</h1>
-    <p class="muted">Point the camera at the QR on the patient's MamaShield slip, or upload a photo of it.</p>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Referral intake</p>
+    <h1>Scan a referral slip</h1>
+    <p class="lede">The record opens as soon as the code is read, even if the health centre hasn't synced yet.</p>
+  </div>
+</div>
 
+<section class="scan-grid">
+  <div class="card scan-card">
     <div class="scanner" id="scanner">
       <div id="reader"></div>
       <div class="frame"><span></span><span></span><span></span><span></span><i class="laser"></i></div>
-      <div class="idle" id="idle">Camera off</div>
+      <div class="idle" id="idle">
+        <svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+        <span>Camera is off</span>
+      </div>
     </div>
-
-    <div class="row">
-      <button class="btn primary" id="startBtn">Start camera</button>
-      <button class="btn" id="stopBtn" hidden>Stop</button>
-      <label class="btn">Upload QR image <input type="file" id="fileInput" accept="image/*" hidden></label>
+    <div class="scan-actions">
+      <button class="btn btn-primary" id="startBtn">Start camera</button>
+      <button class="btn btn-ghost" id="stopBtn" hidden>Stop camera</button>
+      <label class="btn btn-ghost">Upload a photo<input type="file" id="fileInput" accept="image/*" hidden></label>
     </div>
-    <p id="status" class="status" role="status"></p>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
   </div>
 
-  <div class="card" id="plainCard" hidden>
+  <aside class="card steps">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Find the QR</b><span>It's on the slip the mother brings from her health centre.</span></li>
+      <li><b>Hold it steady</b><span>Keep the code inside the frame. Avoid glare.</span></li>
+      <li><b>Read the record</b><span>Triage level, reasons, vitals, symptoms and previous visits.</span></li>
+    </ol>
+    <p class="fine">Slips are encrypted. Edited or damaged codes are rejected in full.</p>
+  </aside>
+
+  <div class="card plain-card" id="plainCard" hidden>
     <h2>QR contents</h2>
-    <p class="muted">This is not a MamaShield referral, so it is shown as plain text.</p>
+    <p class="muted">This code isn't a Vela Care referral, so it's shown as plain text.</p>
     <pre id="plainText"></pre>
   </div>
 </section>

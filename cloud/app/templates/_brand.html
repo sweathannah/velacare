@@ -1,0 +1,15 @@
+{# Vela Care logo: a mother lifting her baby, held inside an embracing arc. Uses currentColor + --accent. #}
+{% macro mark(size=40) -%}
+<svg class="mark" width="{{ size }}" height="{{ size }}" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <path d="M8.5 33.5A18 18 0 1 1 39.5 33.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="24" cy="25.2" r="3" fill="currentColor"/>
+  <path d="M24 29.2c-4.6 1.4-6.6 6.8-7.6 12.8h15.2c-1-6-3-11.4-7.6-12.8Z" fill="currentColor"/>
+  <path d="M21.4 30.2c-3-3-3.6-7.8-2.6-11.6M26.6 30.2c3-3 3.6-7.8 2.6-11.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="24" cy="10.8" r="2.5" fill="var(--accent, #E3C192)"/>
+  <ellipse cx="24" cy="16.6" rx="4.4" ry="3.1" fill="var(--accent, #E3C192)"/>
+</svg>
+{%- endmacro %}
+
+{% macro logo(size=36) -%}
+<span class="logo">{{ mark(size) }}<span class="wordmark">Vela<b>Care</b></span></span>
+{%- endmacro %}

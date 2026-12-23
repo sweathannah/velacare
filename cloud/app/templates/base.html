@@ -1,24 +1,31 @@
+{% from "_brand.html" import logo %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}MamaShield{% endblock %} · MamaShield</title>
-  <link rel="stylesheet" href="/static/style.css">
+  {% include "_head.html" %}
+  <title>{% block title %}{% endblock %} · Vela Care</title>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/"><span class="logo">◆</span> MamaShield <small>Referral platform</small></a>
-    {% if user %}
-    <nav>
-      <a href="/scan" class="{{ 'active' if request.url.path == '/scan' }}">Scan</a>
-      <a href="/dashboard" class="{{ 'active' if request.url.path == '/dashboard' }}">Referrals</a>
-      <span class="who">{{ user.full_name }} · {{ user.hospital }}</span>
-      <form method="post" action="/logout"><button class="link">Log out</button></form>
-    </nav>
-    {% endif %}
+    <div class="topbar-inner">
+      <a class="brand" href="/">{{ logo(32) }}</a>
+      {% if user %}
+      <nav class="tabs" aria-label="Main">
+        <a href="/scan" class="{{ 'on' if request.url.path == '/scan' }}">
+          <svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>Scan</a>
+        <a href="/dashboard" class="{{ 'on' if request.url.path == '/dashboard' or request.url.path.startswith('/visits') }}">
+          <svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Referrals</a>
+      </nav>
+      <div class="me">
+        <span class="avatar" aria-hidden="true">{{ user.full_name.replace('Dr ', '').replace('Dr. ', '')[:1]|upper }}</span>
+        <span class="me-text"><b>{{ user.full_name }}</b><small>{{ user.hospital }}</small></span>
+        <form method="post" action="/logout"><button class="btn btn-ghost btn-sm">Sign out</button></form>
+      </div>
+      {% endif %}
+    </div>
   </header>
-  <main>{% block content %}{% endblock %}</main>
+  <main class="page stagger">{% block content %}{% endblock %}</main>
+  <script src="/static/app.js"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

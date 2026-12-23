@@ -11,7 +11,7 @@ import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
-DB_PATH = Path(os.environ.get("MAMASHIELD_DB", Path(__file__).resolve().parents[1] / "data" / "visits.db"))
+DB_PATH = Path(os.environ.get("VELA_DB", Path(__file__).resolve().parents[1] / "data" / "visits.db"))
 
 COLUMNS = [
     "visit_id", "anonymous_patient_id", "facility", "visit_timestamp", "gestational_age_weeks",

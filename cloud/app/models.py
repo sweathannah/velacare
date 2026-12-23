@@ -65,5 +65,5 @@ class ScanLog(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     visit_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
-    outcome: Mapped[str] = mapped_column(String(20))  # ok | invalid | not_mamashield
+    outcome: Mapped[str] = mapped_column(String(20))  # ok | invalid | not_velacare
     scanned_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)

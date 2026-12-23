@@ -3,7 +3,7 @@
 Usage (from the kit/ folder):
     python qr_engine/make_qr.py                 # slip for the most recent saved visit
     python qr_engine/make_qr.py --visit <id>    # slip for a specific visit
-    python qr_engine/make_qr.py --decode-text "MS1...."  # debug: decrypt a scanned QR string
+    python qr_engine/make_qr.py --decode-text "VC1...."  # debug: decrypt a scanned QR string
     python qr_engine/make_qr.py --gen-key       # print a new production key
 """
 from __future__ import annotations
@@ -86,7 +86,7 @@ def make_slip(record: dict, out_dir: Path = OUTPUT_DIR) -> Path:
     for line in meta:
         draw.text((w // 2, y + 12), line, fill="black", font=_font(18), anchor="mm")
         y += 30
-    draw.text((w // 2, y + 10), "MamaShield referral. Scan at the hospital.", fill=(90, 90, 90),
+    draw.text((w // 2, y + 10), "Vela Care referral. Scan at the hospital.", fill=(90, 90, 90),
               font=_font(14), anchor="mm")
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -99,9 +99,9 @@ def make_slip(record: dict, out_dir: Path = OUTPUT_DIR) -> Path:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="MamaShield referral slip generator")
+    ap = argparse.ArgumentParser(description="Vela Care referral slip generator")
     ap.add_argument("--visit", help="visit_id (default: most recent visit)")
-    ap.add_argument("--gen-key", action="store_true", help="print a new AES-256 key for MAMASHIELD_QR_KEY")
+    ap.add_argument("--gen-key", action="store_true", help="print a new AES-256 key for VELA_QR_KEY")
     ap.add_argument("--decode-text", metavar="QR_TEXT", help="decrypt a scanned QR string (debug)")
     args = ap.parse_args()
 

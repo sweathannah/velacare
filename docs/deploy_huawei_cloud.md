@@ -2,14 +2,14 @@
 
 ## 1. Database: RDS for MySQL (recommended: matches the pitch slide, pure-Python driver)
 1. Console → RDS → Buy DB instance → MySQL 8.0, same **region + VPC** as the ECS.
-2. Create database `mamashield` and a user `mamashield` with a strong password.
+2. Create database `velacare` and a user `velacare` with a strong password.
 3. Allow the ECS security group on port 3306. Use the RDS **private IP**.
-4. `DATABASE_URL=mysql+pymysql://mamashield:PASSWORD@RDS_PRIVATE_IP:3306/mamashield?charset=utf8mb4`
+4. `DATABASE_URL=mysql+pymysql://velacare:PASSWORD@RDS_PRIVATE_IP:3306/velacare?charset=utf8mb4`
 
 Tables are created automatically on first start.
 
 **GaussDB instead?** It is PostgreSQL-compatible. Uncomment `psycopg2-binary` in `cloud/requirements.txt` and use
-`postgresql+psycopg2://USER:PASSWORD@HOST:8000/mamashield`. If authentication fails, it is usually GaussDB's
+`postgresql+psycopg2://USER:PASSWORD@HOST:8000/velacare`. If authentication fails, it is usually GaussDB's
 SHA-256 password method. Use Huawei's GaussDB psycopg2 build, or set the user to MD5-compatible auth.
 
 ## 2. ECS
@@ -17,12 +17,12 @@ SHA-256 password method. Use Huawei's GaussDB psycopg2 build, or set the user to
 2. On the server:
    ```bash
    sudo apt update && sudo apt install -y docker.io nginx certbot python3-certbot-nginx git
-   git clone https://github.com/<you>/mamashield.git && cd mamashield/cloud
-   cp .env.example .env && nano .env      # DATABASE_URL, SESSION_SECRET, MAMASHIELD_QR_KEY, KIT_API_KEY, COOKIE_SECURE=1
-   sudo docker build -t mamashield-cloud .
-   sudo docker run -d --name mamashield --restart unless-stopped --env-file .env -p 127.0.0.1:8000:8000 mamashield-cloud
+   git clone https://github.com/<you>/velacare.git && cd velacare/cloud
+   cp .env.example .env && nano .env      # DATABASE_URL, SESSION_SECRET, VELA_QR_KEY, KIT_API_KEY, COOKIE_SECURE=1
+   sudo docker build -t velacare-cloud .
+   sudo docker run -d --name velacare --restart unless-stopped --env-file .env -p 127.0.0.1:8000:8000 velacare-cloud
    ```
-3. nginx reverse proxy (`/etc/nginx/sites-available/mamashield`):
+3. nginx reverse proxy (`/etc/nginx/sites-available/velacare`):
    ```nginx
    server {
      server_name your-domain.ng;
@@ -30,11 +30,11 @@ SHA-256 password method. Use Huawei's GaussDB psycopg2 build, or set the user to
                   proxy_set_header X-Forwarded-For $remote_addr; proxy_set_header X-Forwarded-Proto $scheme; }
    }
    ```
-   `sudo ln -s /etc/nginx/sites-available/mamashield /etc/nginx/sites-enabled/ && sudo certbot --nginx -d your-domain.ng`
+   `sudo ln -s /etc/nginx/sites-available/velacare /etc/nginx/sites-enabled/ && sudo certbot --nginx -d your-domain.ng`
 
 **HTTPS is required.** Phone browsers only allow camera access on HTTPS (or localhost). Without a domain,
 upload-image scanning still works over plain HTTP.
 
 ## 3. Point the kits at it
-On each PHC laptop: `MAMASHIELD_CLOUD_URL=https://your-domain.ng`, `MAMASHIELD_KIT_KEY=<KIT_API_KEY>`,
-`MAMASHIELD_QR_KEY=<same key as cloud>`.
+On each PHC laptop: `VELA_CLOUD_URL=https://your-domain.ng`, `VELA_KIT_KEY=<KIT_API_KEY>`,
+`VELA_QR_KEY=<same key as cloud>`.

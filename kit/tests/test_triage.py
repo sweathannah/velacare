@@ -89,7 +89,7 @@ def test_qr_roundtrip_and_tamper():
 def test_wrong_key_rejected(monkeypatch):
     v = make()
     token = encrypt_record(payload_from_record(to_record(v, assess(v))))
-    monkeypatch.setenv("MAMASHIELD_QR_KEY", "N5RGRYUo4fRUeKGb_I5OFWP19cZvJFyqAAAAAAAAAAA=")
+    monkeypatch.setenv("VELA_QR_KEY", "N5RGRYUo4fRUeKGb_I5OFWP19cZvJFyqAAAAAAAAAAA=")
     with pytest.raises(ValueError):
         decrypt_record(token)
 

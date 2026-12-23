@@ -12,7 +12,7 @@ from app.schemas import ScanRequest, SyncEnvelope, VisitRecord
 from app.security import require_user_api
 from app.services import upsert_visit
 
-log = logging.getLogger("mamashield.api")
+log = logging.getLogger("velacare.api")
 router = APIRouter(prefix="/api")
 
 
@@ -20,12 +20,12 @@ router = APIRouter(prefix="/api")
 def scan(body: ScanRequest, user: User = Depends(require_user_api), db: Session = Depends(get_db)):
     """The browser decodes the QR (camera or uploaded image) and posts the text here.
 
-    MamaShield QR -> decrypt, validate, store (first scan only), return the record URL.
+    Vela Care QR -> decrypt, validate, store (first scan only), return the record URL.
     Any other QR  -> returned as plain text (generic QR-viewer behaviour).
     """
     text = body.qr.strip()
     if not text.startswith(qr_codec.PREFIX):
-        db.add(ScanLog(user_id=user.id, outcome="not_mamashield"))
+        db.add(ScanLog(user_id=user.id, outcome="not_velacare"))
         db.commit()
         return {"kind": "plain", "text": text}
     try:

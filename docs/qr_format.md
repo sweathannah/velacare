@@ -1,11 +1,11 @@
-# Referral QR format v1 (`MS1.`)
+# Referral QR format v1 (`VC1.`)
 
 Implemented identically in `kit/qr_engine/crypto.py` and `cloud/app/qr_codec.py`.
 
 ```
-QR text = "MS1." + base64url_nopad( nonce(12 bytes) || AES-256-GCM(key, plaintext, aad="MS1") )
+QR text = "VC1." + base64url_nopad( nonce(12 bytes) || AES-256-GCM(key, plaintext, aad="VC1") )
 plaintext = compact JSON array (18 items, below)
-key = MAMASHIELD_QR_KEY (32 random bytes, base64url), the same on every kit and the cloud
+key = VELA_QR_KEY (32 random bytes, base64url), the same on every kit and the cloud
 ```
 
 | # | Field | Encoding |
@@ -33,5 +33,5 @@ This format comes to about 250 characters.
 
 **Plain text on the slip (not encrypted):** `BP: 145/95 | Protein: 2+ | RED`, readable with no device.
 
-**Later (production):** use a key per facility or kit with a key ID in the prefix (`MS2.<kid>.`), so one lost kit
+**Later (production):** use a key per facility or kit with a key ID in the prefix (`VC2.<kid>.`), so one lost kit
 does not expose every slip.
