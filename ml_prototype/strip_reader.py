@@ -60,6 +60,10 @@ def linear_to_srgb(c: np.ndarray) -> np.ndarray:
     return np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055) * 255.0
 
 
+_TO_LIN = srgb_to_linear(np.arange(256)).astype(np.float32)                     # uint8 -> linear
+_FROM_LIN = np.round(linear_to_srgb(np.linspace(0, 1, 4096))).astype(np.uint8)  # linear (12-bit) -> uint8
+
+
 def srgb_to_lab(rgb: np.ndarray) -> np.ndarray:
     lin = srgb_to_linear(rgb)
     m = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]])
@@ -120,8 +124,11 @@ def colour_correct(card_rgb: np.ndarray, measured: dict[str, np.ndarray]) -> tup
     A = np.hstack([srgb_to_linear(meas), np.ones((len(names), 1))])
     T = srgb_to_linear(np.array([PATCH_TRUE[n] for n in names]))
     M, *_ = np.linalg.lstsq(A, T, rcond=None)
-    lin = srgb_to_linear(card_rgb.reshape(-1, 3))
-    corrected = linear_to_srgb(np.hstack([lin, np.ones((len(lin), 1))]) @ M).reshape(card_rgb.shape)
+    # Whole-card correction through lookup tables (about 10x faster: matters on the kit's small CPU)
+    lin = _TO_LIN[card_rgb.reshape(-1, 3)]
+    out = (lin @ M[:3].astype(np.float32) + M[3].astype(np.float32))
+    corrected = _FROM_LIN[np.clip(out * (len(_FROM_LIN) - 1), 0, len(_FROM_LIN) - 1).astype(np.int32)]
+    corrected = corrected.reshape(card_rgb.shape)
     fitted = linear_to_srgb(A @ M)
     residual = float(np.mean(np.linalg.norm(srgb_to_lab(fitted) - srgb_to_lab(np.array([PATCH_TRUE[n] for n in names])), axis=1)))
     if residual > 6:
