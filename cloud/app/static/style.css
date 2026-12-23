@@ -93,7 +93,7 @@ input:focus { outline: none; border-color: var(--pine); box-shadow: 0 0 0 4px rg
 .auth-art {
   position: relative; overflow: hidden; background: var(--forest); color: var(--cream);
   padding: 48px 44px; display: flex; flex-direction: column;
-  --doodle-ink: #f3ecdf; --doodle-sand: var(--sand); --doodle-mint: var(--mint);
+  --doodle-ink: #f3ecdf; --doodle-sand: var(--sand); --doodle-mint: var(--mint); --doodle-bg: var(--forest);
 }
 .auth-art::after { /* soft dot grain so the panel isn't a flat fill */
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07;
@@ -241,11 +241,12 @@ pre { white-space: pre-wrap; word-break: break-all; background: var(--cream); pa
 
 /* ---------- doodle (line illustration) ---------- */
 .doodle .ink { stroke: var(--doodle-ink, var(--pine)); }
+.doodle .mask { fill: var(--doodle-bg, var(--paper)); } /* baby sits in front of the arms */
 .doodle .sand { stroke: var(--doodle-sand, #c99a5b); }
 .doodle .mint { stroke: var(--doodle-mint, #5fae86); }
 .doodle path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.5s var(--ease) var(--d, 0s) forwards; }
-.doodle .fill-in { animation: draw 1.5s var(--ease) var(--d, 0s) forwards, heart 1.2s ease-in-out 3.6s infinite; transform-origin: 320px 160px; }
-.doodle .baby { animation: float 4.5s ease-in-out 2.6s infinite; }
+.doodle .fill-in { animation: draw 1.5s var(--ease) var(--d, 0s) forwards, heart 1.2s ease-in-out 3.6s infinite; transform-origin: 330px 175px; }
+.doodle .lift { transform-origin: 246px 270px; animation: lift 4.8s ease-in-out 2.6s infinite; }
 
 /* ---------- motion ---------- */
 .stagger > * { animation: rise .6s var(--ease) both; }
@@ -260,7 +261,7 @@ pre { white-space: pre-wrap; word-break: break-all; background: var(--cream); pa
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes lift { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-2.2deg) translateY(-3px); } }
 @keyframes heart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 @keyframes sweep { from { top: 3%; } to { top: 96%; } }
 @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.96); opacity: .7; } }
