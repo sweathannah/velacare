@@ -8,9 +8,15 @@
 <body class="auth-body">
   <div class="auth-shell">
     <aside class="auth-art">
+      <div class="auth-photo" aria-hidden="true">
+        <img src="/static/img/auth-photo.jpg" srcset="/static/img/auth-photo-sm.jpg 400w, /static/img/auth-photo.jpg 800w"
+             sizes="(max-width: 860px) 100vw, 34vw" alt="" fetchpriority="high">
+      </div>
       <a href="/" class="auth-brand">{{ logo(40) }}</a>
-      <p class="auth-tagline">Safer pregnancies, from the health centre to the hospital.</p>
-      {% include "_illustration.html" %}
+      <div class="auth-quote">
+        <p>Safer pregnancies, from the health centre to the hospital.</p>
+        <small>Pre-eclampsia screening &amp; referral</small>
+      </div>
     </aside>
 
     <main class="auth-main">

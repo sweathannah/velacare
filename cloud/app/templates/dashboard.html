@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_brand.html" import mark %}
 {% block title %}Referrals{% endblock %}
 {% block content %}
 <div class="page-head">
@@ -28,7 +29,7 @@
   </table></div>
   {% else %}
   <div class="empty">
-    {% include "_illustration.html" %}
+    <span class="empty-mark">{{ mark(56) }}</span>
     <p><b>No referrals yet</b><br><span class="muted">Scan a slip or sync a health-centre kit to see visits here.</span></p>
   </div>
   {% endif %}
