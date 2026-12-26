@@ -29,10 +29,21 @@
     scanner.classList.add("found");
     await stopCamera();
     setStatus("QR found. Checking…");
+    // Slow or patchy networks: retry the request up to 3 times before giving up.
+    const post = async (attempt = 1) => {
+      try {
+        return await fetch("/api/scan", {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ qr: text }),
+        });
+      } catch (err) {
+        if (attempt >= 3) throw new Error("Network problem: couldn't reach Vela Care. Check your connection and try again.");
+        setStatus(`Connection is slow. Retrying (${attempt + 1}/3)…`);
+        await new Promise((r) => setTimeout(r, 1500 * attempt));
+        return post(attempt + 1);
+      }
+    };
     try {
-      const res = await fetch("/api/scan", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ qr: text }),
-      });
+      const res = await post();
       if (res.status === 401) { location.href = "/login"; return; }
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || "Scan failed");
